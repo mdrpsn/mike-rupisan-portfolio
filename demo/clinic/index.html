@@ -6,7 +6,7 @@
     <title>Lumina Aesthetic &amp; Dental Clinic — Live Demo</title>
     <meta
       name="description"
-      content="Live clinic demo featuring transparent USD/PHP pricing, real-time slot locking, and a deterministic 24/7 AI receptionist with medical safety guardrails."
+      content="Live clinic demo featuring transparent USD pricing, real-time slot locking, and a deterministic 24/7 AI receptionist with medical safety guardrails."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,29 +59,13 @@
             <a href="#branches" class="transition hover:text-slate-900">Branches</a>
           </nav>
 
-          <!-- Synced Currency Toggle (Header) -->
-          <div
-            role="group"
-            aria-label="Currency selector"
-            class="inline-flex shrink-0 rounded-lg border border-slate-200 bg-slate-100 p-0.5 font-mono text-xs"
+          <button
+            type="button"
+            id="header-book-btn"
+            class="shrink-0 whitespace-nowrap rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-teal-800 sm:text-sm"
           >
-            <button
-              type="button"
-              data-currency="PHP"
-              aria-pressed="true"
-              class="currency-toggle-btn whitespace-nowrap rounded-md px-2 py-1 font-semibold transition sm:px-2.5"
-            >
-              PHP ₱
-            </button>
-            <button
-              type="button"
-              data-currency="USD"
-              aria-pressed="false"
-              class="currency-toggle-btn whitespace-nowrap rounded-md px-2 py-1 font-semibold transition sm:px-2.5"
-            >
-              USD $
-            </button>
-          </div>
+            Book Visit
+          </button>
         </div>
       </div>
     </header>
@@ -253,12 +237,12 @@
         </div>
       </section>
 
-      <!-- Treatment Menu Grid with USD / PHP Toggle -->
+      <!-- Treatment Menu Grid (USD) -->
       <section id="treatments" class="py-14 sm:py-20">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div class="max-w-xl">
-              <p class="font-mono text-xs font-semibold tracking-wider text-teal-700 uppercase">Transparent Pricing</p>
+              <p class="font-mono text-xs font-semibold tracking-wider text-teal-700 uppercase">Transparent USD Pricing</p>
               <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Treatment Menu &amp; Approved Price Ranges
               </h2>
@@ -268,33 +252,12 @@
               </p>
             </div>
 
-            <!-- Synchronized USD / PHP Currency Switcher -->
-            <div class="flex items-center gap-2.5 self-start md:self-auto">
-              <span class="text-xs font-medium text-slate-500">Display currency:</span>
-              <div
-                role="group"
-                aria-label="Treatment menu currency switcher"
-                class="inline-flex rounded-xl border border-slate-200 bg-white p-1 font-mono text-xs shadow-xs"
+            <div class="self-start md:self-auto">
+              <span
+                class="inline-flex items-center rounded-xl border border-slate-200 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-teal-800 shadow-xs"
               >
-                <button
-                  type="button"
-                  id="menu-currency-php"
-                  data-currency="PHP"
-                  aria-pressed="true"
-                  class="currency-toggle-btn rounded-lg px-3 py-1.5 font-semibold transition"
-                >
-                  PHP (₱)
-                </button>
-                <button
-                  type="button"
-                  id="menu-currency-usd"
-                  data-currency="USD"
-                  aria-pressed="false"
-                  class="currency-toggle-btn rounded-lg px-3 py-1.5 font-semibold transition"
-                >
-                  USD ($)
-                </button>
-              </div>
+                All prices in USD ($)
+              </span>
             </div>
           </div>
 

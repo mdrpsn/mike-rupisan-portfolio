@@ -125,28 +125,7 @@ function initClinicPage() {
     });
   }
 
-  // Currency toggles (both header + treatment menu stay synced)
-  function syncCurrencyButtons(currency) {
-    document.querySelectorAll('.currency-toggle-btn').forEach((btn) => {
-      const isActive = btn.dataset.currency === currency;
-      btn.setAttribute('aria-pressed', String(isActive));
-      if (isActive) {
-        btn.classList.add('bg-teal-700', 'text-white', 'shadow-xs');
-        btn.classList.remove('text-slate-600', 'hover:text-slate-900');
-      } else {
-        btn.classList.remove('bg-teal-700', 'text-white', 'shadow-xs');
-        btn.classList.add('text-slate-600', 'hover:text-slate-900');
-      }
-    });
-  }
-
-  document.querySelectorAll('.currency-toggle-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      store.setCurrency(btn.dataset.currency);
-    });
-  });
-
-  // Render Treatment Menu Grid
+  // Render Treatment Menu Grid (USD)
   const treatmentGrid = document.getElementById('treatment-menu-grid');
   function renderTreatments(state) {
     if (!treatmentGrid) return;
@@ -157,9 +136,7 @@ function initClinicPage() {
 
     treatmentGrid.innerHTML = filtered
       .map((t) => {
-        const primaryPrice = formatPriceRange(t, state.currency);
-        const altCurrency = state.currency === 'PHP' ? 'USD' : 'PHP';
-        const altPrice = formatPriceRange(t, altCurrency);
+        const usdPrice = formatPriceRange(t);
 
         return `
           <article class="surface-card surface-card-hover flex flex-col justify-between rounded-2xl p-5 sm:p-6">
@@ -178,8 +155,8 @@ function initClinicPage() {
             <div class="mt-5 border-t border-slate-100 pt-4">
               <div class="flex items-baseline justify-between gap-2">
                 <div>
-                  <div class="font-display text-xl font-extrabold tracking-tight text-slate-900">${escapeHtml(primaryPrice)}</div>
-                  <div class="font-mono text-[11px] text-slate-500">Approx. ${escapeHtml(altPrice)}</div>
+                  <div class="font-display text-xl font-extrabold tracking-tight text-slate-900">${escapeHtml(usdPrice)}</div>
+                  <div class="font-mono text-[11px] text-slate-500">USD · Approved range</div>
                 </div>
                 <button
                   type="button"
@@ -345,13 +322,15 @@ function initClinicPage() {
   inlineCancelBtn?.addEventListener('click', () => store.clearSelectedSlot());
   resetSlotsBtn?.addEventListener('click', () => store.resetSlots());
 
-  // Hero "Open AI Receptionist" CTA button
+  // Hero & Header CTA buttons
   document.getElementById('hero-open-ai-btn')?.addEventListener('click', () => {
+    aiWidget?.open();
+  });
+  document.getElementById('header-book-btn')?.addEventListener('click', () => {
     aiWidget?.open();
   });
 
   function renderAll(state) {
-    syncCurrencyButtons(state.currency);
     renderCategoryTabs(state.category);
     renderTreatments(state);
     renderSlots(state);

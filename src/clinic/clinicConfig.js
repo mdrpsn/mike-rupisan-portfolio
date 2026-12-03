@@ -4,24 +4,24 @@
  * ============================================================================
  * Clone & rebrand this entire live demo for any clinic prospect in ~2 minutes:
  * 1. Swap clinic name, tagline, contact details, and branches below.
- * 2. Update treatment price ranges (USD & PHP) — the UI menu AND the AI
+ * 2. Update treatment price ranges (USD) — the UI menu AND the AI
  *    Receptionist both read exclusively from this array (zero invented prices).
  * 3. Adjust available slots and medical escalation keywords as needed.
  * ============================================================================
  */
 export const clinicConfig = {
-  clinicId: 'lumina_clinic_ph_01',
+  clinicId: 'lumina_clinic_01',
   name: 'Lumina Aesthetic & Dental Clinic',
   shortName: 'Lumina Clinic',
-  tagline: 'Evidence-based dermatology and cosmetic dentistry with transparent pricing.',
+  tagline: 'Evidence-based dermatology and cosmetic dentistry with transparent USD pricing.',
   heroHeadline: 'Modern aesthetic & dental care—with live slot booking and upfront pricing.',
   heroSubhead:
-    'Board-certified dermatologists and cosmetic dentists using FDA-cleared laser systems and gentle restorative protocols. Check exact treatment ranges and lock your appointment in seconds.',
+    'Board-certified dermatologists and cosmetic dentists using FDA-cleared laser systems and gentle restorative protocols. Check exact USD treatment ranges and lock your appointment in seconds.',
 
   trustBadges: [
     'FDA-Cleared Pico & Laser Suite',
-    'PRC-Licensed Dentists & Dermatologists',
-    'Upfront Treatment Pricing',
+    'Licensed Dentists & Dermatologists',
+    'Upfront USD Treatment Pricing',
     'Hospital-Grade Sterilization',
   ],
 
@@ -29,10 +29,10 @@ export const clinicConfig = {
   emergencyInstructions:
     'If you are experiencing uncontrolled bleeding, severe post-procedure pain, rapid facial swelling, or trouble breathing, stop online booking and call our Urgent Clinical Triage Desk immediately or proceed to the nearest Emergency Room.',
 
-  defaultCurrency: 'PHP',
-  currencies: {
-    PHP: { code: 'PHP', symbol: '₱', label: 'PHP (₱)' },
-    USD: { code: 'USD', symbol: '$', label: 'USD ($)' },
+  currency: {
+    code: 'USD',
+    symbol: '$',
+    label: 'USD ($)',
   },
 
   branches: [
@@ -66,7 +66,6 @@ export const clinicConfig = {
       name: 'Pico Laser Skin Rejuvenation',
       category: 'Aesthetic & Laser',
       duration: '45 mins',
-      pricePHP: { min: 8500, max: 12500 },
       priceUSD: { min: 145, max: 215 },
       description:
         'Ultra-short picosecond pulses targeting stubborn melasma, acne scars, and enlarged pores with minimal downtime.',
@@ -78,7 +77,6 @@ export const clinicConfig = {
       name: 'In-Office Laser Teeth Whitening',
       category: 'Cosmetic Dentistry',
       duration: '60 mins',
-      pricePHP: { min: 9500, max: 14000 },
       priceUSD: { min: 165, max: 240 },
       description:
         'Single-visit clinical whitening lifting 4–7 shades with desensitizing enamel gel to keep post-treatment sensitivity low.',
@@ -90,7 +88,6 @@ export const clinicConfig = {
       name: 'Ultra-Thin Porcelain Veneers (Per Tooth)',
       category: 'Cosmetic Dentistry',
       duration: '2 Visits',
-      pricePHP: { min: 22000, max: 28000 },
       priceUSD: { min: 380, max: 485 },
       description:
         'Hand-layered E-max ceramic veneers designed with digital smile mockups for natural translucency and conservative prep.',
@@ -102,7 +99,6 @@ export const clinicConfig = {
       name: 'Clear Aligners Assessment & 3D Scan',
       category: 'Cosmetic Dentistry',
       duration: '40 mins',
-      pricePHP: { min: 2500, max: 3500 },
       priceUSD: { min: 45, max: 60 },
       description:
         'Full intraoral 3D scan and digital orthodontic simulation showing projected tooth movement and total aligner plan.',
@@ -114,7 +110,6 @@ export const clinicConfig = {
       name: 'Medical HydraFacial & LED Therapy',
       category: 'Aesthetic & Laser',
       duration: '50 mins',
-      pricePHP: { min: 4800, max: 6800 },
       priceUSD: { min: 85, max: 118 },
       description:
         'Vortex extraction, gentle salicylic resurfacing, antioxidant peptide infusion, and red LED recovery—zero redness.',
@@ -126,7 +121,6 @@ export const clinicConfig = {
       name: 'Ultrasonic Scaling, Polishing & Dental Exam',
       category: 'Preventive Care',
       duration: '45 mins',
-      pricePHP: { min: 1800, max: 2800 },
       priceUSD: { min: 32, max: 48 },
       description:
         'Gentle piezo-ultrasonic plaque removal, air-flow stain polishing, and comprehensive periodontal charting.',
@@ -221,10 +215,8 @@ export const clinicConfig = {
   },
 };
 
-export function formatPriceRange(treatment, currencyCode = clinicConfig.defaultCurrency) {
-  const isUSD = currencyCode === 'USD';
-  const range = isUSD ? treatment.priceUSD : treatment.pricePHP;
-  const symbol = isUSD ? '$' : '₱';
+export function formatPriceRange(treatment) {
+  const { min, max } = treatment.priceUSD;
   const fmt = (n) => n.toLocaleString('en-US');
-  return `${symbol}${fmt(range.min)} – ${symbol}${fmt(range.max)}`;
+  return `$${fmt(min)} – $${fmt(max)}`;
 }

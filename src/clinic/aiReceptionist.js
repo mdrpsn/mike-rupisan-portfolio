@@ -122,7 +122,7 @@ export function evaluateReceptionistMessage(rawInput, store) {
     });
 
     if (result.ok) {
-      const priceText = formatPriceRange(result.treatment, state.currency);
+      const priceText = formatPriceRange(result.treatment);
       return {
         type: 'booking_confirmed',
         slotId: result.slot.id,
@@ -132,7 +132,7 @@ export function evaluateReceptionistMessage(rawInput, store) {
           `• Slot: ${result.slot.dayLabel}, ${result.slot.timeLabel}\n` +
           `• Branch: ${result.branch.name}\n` +
           `• Clinician: ${result.slot.specialist}\n` +
-          `• Treatment: ${result.treatment.name} (${priceText})`,
+          `• Treatment: ${result.treatment.name} (${priceText} USD)`,
         webhookPayload: result.payload,
       };
     }
@@ -148,16 +148,14 @@ export function evaluateReceptionistMessage(rawInput, store) {
   );
 
   if (matchedTreatment) {
-    const activePrice = formatPriceRange(matchedTreatment, state.currency);
-    const altCode = state.currency === 'PHP' ? 'USD' : 'PHP';
-    const altPrice = formatPriceRange(matchedTreatment, altCode);
+    const usdPrice = formatPriceRange(matchedTreatment);
 
     return {
       type: 'pricing',
       treatmentId: matchedTreatment.id,
       text:
         `${matchedTreatment.name} (${matchedTreatment.duration})\n` +
-        `• Approved clinic rate: ${activePrice} (${altPrice})\n` +
+        `• Approved clinic rate: ${usdPrice} USD\n` +
         `• Includes: ${matchedTreatment.includes}\n\n` +
         `Quoted directly from clinicConfig.js. Would you like me to lock Saturday 2:00 PM or another open slot today?`,
     };
@@ -165,12 +163,12 @@ export function evaluateReceptionistMessage(rawInput, store) {
 
   if (/\b(price|pricing|cost|rate|how much|fee|menu)\b/.test(lower)) {
     const menuLines = clinicConfig.treatments
-      .map((t) => `• ${t.name}: ${formatPriceRange(t, state.currency)}`)
+      .map((t) => `• ${t.name}: ${formatPriceRange(t)} USD`)
       .join('\n');
     return {
       type: 'pricing',
       text:
-        `Here are our approved ${state.currency} treatment ranges from clinicConfig.js:\n\n${menuLines}\n\n` +
+        `Here are our approved USD treatment ranges from clinicConfig.js:\n\n${menuLines}\n\n` +
         `Ask about any procedure by name or click "Book Saturday 2:00 PM" to lock an appointment.`,
     };
   }

@@ -13,7 +13,6 @@ function cloneInitialSlots() {
 
 export function createClinicStore() {
   const state = {
-    currency: clinicConfig.defaultCurrency,
     category: 'All',
     branchFilter: 'all',
     slots: cloneInitialSlots(),
@@ -36,12 +35,6 @@ export function createClinicStore() {
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
-    },
-
-    setCurrency(code) {
-      if (!clinicConfig.currencies[code] || state.currency === code) return;
-      state.currency = code;
-      notify();
     },
 
     setCategory(category) {
@@ -119,12 +112,11 @@ export function createClinicStore() {
         treatment: {
           id: treatment.id,
           name: treatment.name,
-          quoted_php: treatment.pricePHP,
           quoted_usd: treatment.priceUSD,
         },
         patient: {
           name: slot.bookedBy,
-          active_currency: state.currency,
+          currency: 'USD',
         },
         status: 'confirmed_locked',
         dispatched_at: new Date().toISOString(),
