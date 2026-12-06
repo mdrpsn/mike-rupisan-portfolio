@@ -46,7 +46,7 @@ export function SystemCard({ project, index }: { project: Project; index: number
             </div>
           )}
           {links && (
-            <ul className="flex flex-col gap-2 font-mono text-sm">
+            <ul className="flex shrink-0 flex-col gap-2 whitespace-nowrap font-mono text-sm">
               {links.map((link) => (
                 <li key={link.href}>
                   <ExternalAnchor

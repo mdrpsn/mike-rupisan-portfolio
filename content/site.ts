@@ -44,7 +44,6 @@ export const site = {
 
   hero: {
     kicker: [
-      "Michael Rupisan",
       "AI Automation Engineer & Full-Stack Builder",
       "UTC+8 · Remote worldwide",
     ],
@@ -75,6 +74,36 @@ export const site = {
       ],
     },
     {
+      id: "raffle",
+      title: "Raffle Slot Form",
+      status: "Live app",
+      live: true,
+      summary:
+        "A slot booking app that runs on Cloudflare Pages and Google Apps Script, with no paid infrastructure. Visitors reserve numbers on a live 1-100 board, get a timed hold, and upload payment proof. An organizer approves or rejects each claim from a PIN-protected admin screen.",
+      detail:
+        "A script lock stops two people from claiming the same number. Each claim carries a token, so a retried submission on a flaky mobile connection returns the existing order. The board is cached against cold starts, the public view shows only masked names, and Playwright tests cover the flow end to end.",
+      flow: [
+        "Live 1-100 board",
+        "Timed hold + script lock",
+        "Proof upload (Drive)",
+        "PIN admin review",
+        "Public board update",
+      ],
+      stack: ["JavaScript", "Google Apps Script", "Google Sheets & Drive", "Cloudflare Pages", "Playwright"],
+      links: [
+        {
+          label: "Open live app",
+          href: "https://raffleslotform.pages.dev",
+          display: "raffleslotform.pages.dev",
+        },
+        {
+          label: "Source",
+          href: "https://github.com/mdrpsn/raffle-web-form",
+          display: "github.com/mdrpsn/raffle-web-form",
+        },
+      ],
+    },
+    {
       id: "video-pipeline",
       title: "Short-form video pipeline",
       status: "Local pipeline",
@@ -90,16 +119,7 @@ export const site = {
         "Claude picks 3 hooks",
         "FFmpeg render 9:16 + 4:5",
       ],
-      stack: ["Python", "MCP", "faster-whisper", "FFmpeg"],
-    },
-    {
-      id: "teahaus",
-      title: "TEAHAUS POS",
-      status: "Prototype",
-      note: "Fictional brand",
-      summary:
-        "A point-of-sale interface for a fictional tea shop, with a manager back office locked behind a PIN.",
-      flow: ["Counter screen", "Manager PIN gate", "Back office"],
+      stack: ["Python", "faster-whisper", "FFmpeg"],
     },
   ] satisfies Project[],
 
