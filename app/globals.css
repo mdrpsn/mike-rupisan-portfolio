@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f4f4f1;
+  --color-surface: #ffffff;
+  --color-ink: #0b0b0c;
+  --color-ink-2: #3a3a3d;
+  --color-muted: #6b6b70;
+  --color-rule: #d6d6d1;
+  --color-signal: #ff4f00;
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* Faint structural grid behind the hero, fading out toward the bottom. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
