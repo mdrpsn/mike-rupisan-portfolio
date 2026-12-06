@@ -62,10 +62,9 @@ export const site = {
       live: true,
       note: "Fictional business",
       summary:
-        "A quote-to-booking web app for a made-up air conditioning and solar installer, built to show automated lead qualification and instant scheduling. A visitor fills in a quote request, gets qualified, and picks an install slot in the same session.",
-      detail:
-        "Open the Automation X-Ray panel on the page to inspect the automation behind the form.",
-      flow: ["Quote form", "Lead qualification", "Slot picker", "Booking confirmation"],
+        "A quote-to-booking demo for a fictional air conditioning and solar installer. A visitor gets a price estimate and an AI text reply with their numbers, then picks a site inspection time and gets a booking reference.",
+      detail: "Open the Automation X-Ray panel on the page to see what runs behind the form.",
+      flow: ["Estimate form", "AI SMS reply", "Inspection time picker", "Booking reference"],
       stack: ["Next.js", "Tailwind CSS", "Vercel"],
       links: [
         {
@@ -79,15 +78,19 @@ export const site = {
       id: "video-pipeline",
       title: "Short-form video pipeline",
       status: "Local pipeline",
+      note: "MCP server",
       summary:
-        "Takes one long recording and cuts it into vertical short-form clips, each opening on a different hook. It runs locally as part of my own production workflow, with no hosted version.",
+        "A local MCP server that lets Claude edit short-form video. It reads a folder of raw clips and renders three versions of the same edit, each opening on a different hook, with burned-in brand captions and a CTA end card.",
+      detail:
+        "Claude picks the hooks from the word-level transcript and writes them to a timeline file. A revision re-renders only the variant that changed.",
       flow: [
-        "Source video",
+        "Raw clips",
+        "FFmpeg silence detection",
         "faster-whisper word timestamps",
-        "Hook + segment slicing",
-        "FFmpeg vertical render",
+        "Claude picks 3 hooks",
+        "FFmpeg render 9:16 + 4:5",
       ],
-      stack: ["Python", "faster-whisper", "FFmpeg"],
+      stack: ["Python", "MCP", "faster-whisper", "FFmpeg"],
     },
     {
       id: "teahaus",
@@ -95,7 +98,7 @@ export const site = {
       status: "Prototype",
       note: "Fictional brand",
       summary:
-        "A point-of-sale interface for a fictional tea shop, with a manager back office locked behind a PIN. It is a prototype and is not in use at any store.",
+        "A point-of-sale interface for a fictional tea shop, with a manager back office locked behind a PIN.",
       flow: ["Counter screen", "Manager PIN gate", "Back office"],
     },
   ] satisfies Project[],
